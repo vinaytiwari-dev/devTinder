@@ -1,15 +1,34 @@
 const express = require("express");
 const app = express();
 
-app.use("/", (req, res) => {
-    res.send("Hello from dashboard!"); 
+// this code overrides everything now any route does not work
+// app.use("/", (req, res) => {
+//     res.send("Hello from dashboard!"); 
+// })
+
+
+// app.use("/hello", (req, res) => {
+//     res.send("Hello Hello Hello!"); 
+// })
+
+
+// This will only handle to GET call to /user
+app.get("/user", (req, res) => {
+    res.send({ firstName : "Vinay", lastName : "Tiwari" })
 })
 
 
-app.use("/hello", (req, res) => {
-    res.send("Hello Hello Hello!"); 
+app.post("/user", (req, res) => {
+    console.log("Save Data to the database");
+    res.send("Data successfully saved to the database!");
 })
 
+app.delete("/user", (req, res) => {
+    res.send("Deleted successfully!");
+})
+
+
+// This will match all the HTTP method API calls to /test
 app.use("/test", (req, res) => {
     res.send("Hello from the server!"); 
 })
