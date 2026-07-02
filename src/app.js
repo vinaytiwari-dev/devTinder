@@ -13,7 +13,13 @@ const app = express();
 
 
 // This will only handle to GET call to /user
-app.get("/user", (req, res) => {
+// app.get("/user", (req, res) => {
+//     console.log(req.query)
+//     res.send({ firstName : "Vinay", lastName : "Tiwari" })
+// })
+
+app.get("/user/:userId/:name/:password", (req, res) => {
+    console.log(req.params)
     res.send({ firstName : "Vinay", lastName : "Tiwari" })
 })
 
