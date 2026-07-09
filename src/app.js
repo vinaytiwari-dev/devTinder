@@ -39,32 +39,69 @@ const app = express();
 //     res.send("Hello from the server!"); 
 // })
 
-app.use("/user", 
-    (req, res, next) => {
-        console.log("Handling the route user!!");
-        // res.send("Response!!")
-        next();
-    }, 
-    (req, res, next) => {
-        console.log("Handling the route user 2!!")
-        // res.send("2nd Response!!")
-        next();
-    },
-    (req, res, next) => {
-        console.log("Handling the route user 3!!")
-        // res.send("3rd Response!!")
-        next();
-    },
-    (req, res, next) => {
-        console.log("Handling the route user 4!!")
-        // res.send("4th Response!!")
-        next();
-    },
-    (req, res) => {
-        console.log("Handling the route user 5!!")
-        res.send("5th Response!!")
-    }
-)
+// app.use("/user", 
+//     (req, res, next) => {
+//         console.log("Handling the route user!!");
+//         // res.send("Response!!")
+//         next();
+//     }, 
+//     (req, res, next) => {
+//         console.log("Handling the route user 2!!")
+//         // res.send("2nd Response!!")
+//         next();
+//     },
+//     (req, res, next) => {
+//         console.log("Handling the route user 3!!")
+//         // res.send("3rd Response!!")
+//         next();
+//     },
+//     (req, res, next) => {
+//         console.log("Handling the route user 4!!")
+//         // res.send("4th Response!!")
+//         next();
+//     },
+//     (req, res) => {
+//         console.log("Handling the route user 5!!")
+//         res.send("5th Response!!")
+//     }
+// )
+
+const { adminAuth, userAuth } = require("./middlewares/auth");
+
+// Handle Auth Middleware for all GET, POST, DELETE, PUT requests to /admin
+app.use('/admin', adminAuth);
+
+app.get('/user', userAuth, (req, res, next) => {
+    res.send("USer Data Sent");
+});
+
+app.get('/admin/getAllData', (req, res) => {
+    // Logic of checking if the request is authorized
+    // const token = 'xyz';
+    // const isAdminAuthorized = token === 'xyz'; // This is just a dummy check for demonstration
+    
+    // if (isAdminAuthorized) {
+        // If authorized, send the data
+        res.send("All Data Sent");
+    // } else {
+    //     // If not authorized, send a 403 Forbidden response
+    //     res.status(401).send( "You are not authorized to access this data.");
+    // }
+})
+
+app.get('/admin/deleteUser', (req, res) => {
+    // Logic of checking if the request is authorized
+    // const token = 'xyz';
+    // const isAdminAuthorized = token === 'xyz'; // This is just a dummy check for demonstration
+    
+    // if (isAdminAuthorized) {
+        // If authorized, send the data
+        res.send("User Deleted");
+    // } else {
+    //     // If not authorized, send a 403 Forbidden response
+    //     res.status(401).send( "You are not authorized to access this data.");
+    // }
+})
 
 app.listen(3000, ()=> {
     console.log("Server is successfully listening on port 3000...");
