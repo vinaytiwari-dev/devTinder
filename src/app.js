@@ -66,42 +66,71 @@ const app = express();
 //     }
 // )
 
-const { adminAuth, userAuth } = require("./middlewares/auth");
+// const { adminAuth, userAuth } = require("./middlewares/auth");
 
-// Handle Auth Middleware for all GET, POST, DELETE, PUT requests to /admin
-app.use('/admin', adminAuth);
+// // Handle Auth Middleware for all GET, POST, DELETE, PUT requests to /admin
+// app.use('/admin', adminAuth);
 
-app.get('/user', userAuth, (req, res, next) => {
-    res.send("USer Data Sent");
-});
+// app.get('/user', userAuth, (req, res, next) => {
+//     res.send("USer Data Sent");
+// });
 
-app.get('/admin/getAllData', (req, res) => {
-    // Logic of checking if the request is authorized
-    // const token = 'xyz';
-    // const isAdminAuthorized = token === 'xyz'; // This is just a dummy check for demonstration
+// app.get('/admin/getAllData', (req, res) => {
+//     // Logic of checking if the request is authorized
+//     // const token = 'xyz';
+//     // const isAdminAuthorized = token === 'xyz'; // This is just a dummy check for demonstration
     
-    // if (isAdminAuthorized) {
-        // If authorized, send the data
-        res.send("All Data Sent");
-    // } else {
-    //     // If not authorized, send a 403 Forbidden response
-    //     res.status(401).send( "You are not authorized to access this data.");
-    // }
+//     // if (isAdminAuthorized) {
+//         // If authorized, send the data
+//         res.send("All Data Sent");
+//     // } else {
+//     //     // If not authorized, send a 403 Forbidden response
+//     //     res.status(401).send( "You are not authorized to access this data.");
+//     // }
+// })
+
+// app.get('/admin/deleteUser', (req, res) => {
+//     // Logic of checking if the request is authorized
+//     // const token = 'xyz';
+//     // const isAdminAuthorized = token === 'xyz'; // This is just a dummy check for demonstration
+    
+//     // if (isAdminAuthorized) {
+//         // If authorized, send the data
+//         res.send("User Deleted");
+//     // } else {
+//     //     // If not authorized, send a 403 Forbidden response
+//     //     res.status(401).send( "You are not authorized to access this data.");
+//     // }
+// })
+
+app.use("/", (err, req, res, next) => {
+    if(err) {
+        res.status(500).send("Something went wrong!!");
+    }
 })
 
-app.get('/admin/deleteUser', (req, res) => {
-    // Logic of checking if the request is authorized
-    // const token = 'xyz';
-    // const isAdminAuthorized = token === 'xyz'; // This is just a dummy check for demonstration
+app.get("/getUserData", (req, res) => {
     
-    // if (isAdminAuthorized) {
-        // If authorized, send the data
-        res.send("User Deleted");
-    // } else {
-    //     // If not authorized, send a 403 Forbidden response
-    //     res.status(401).send( "You are not authorized to access this data.");
+    // try {
+    //     throw new Error("dvdvjjjdh");
+    //     res.send("User Data Sent");
     // }
+    // catch (err) {
+    //     if(err) {
+    //         res.status(500).send("Some Error contact SUpport Team!!");}
+    // }
+
+    throw new Error("dvdvjjjdh");
+    res.send("User Data Sent");
 })
+
+app.use("/", (err, req, res, next) => {
+    if(err) {
+        res.status(500).send("Something went wrong!!");
+    }
+})
+
+
 
 app.listen(3000, ()=> {
     console.log("Server is successfully listening on port 3000...");
