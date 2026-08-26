@@ -1,5 +1,10 @@
 const express = require("express");
+// require("./config/database");
+const connectDB = require("./config/database");
+const User = require("./models/user");
+
 const app = express();
+app.use(express.json()); // Middleware to parse JSON request bodies
 
 // this code overrides everything now any route does not work
 // app.use("/", (req, res) => {
@@ -103,35 +108,65 @@ const app = express();
 //     // }
 // })
 
-app.use("/", (err, req, res, next) => {
-    if(err) {
-        res.status(500).send("Something went wrong!!");
-    }
-})
+// app.use("/", (err, req, res, next) => {
+//     if(err) {
+//         res.status(500).send("Something went wrong!!");
+//     }
+// })
 
-app.get("/getUserData", (req, res) => {
+// app.get("/getUserData", (req, res) => {
     
-    // try {
-    //     throw new Error("dvdvjjjdh");
-    //     res.send("User Data Sent");
-    // }
-    // catch (err) {
-    //     if(err) {
-    //         res.status(500).send("Some Error contact SUpport Team!!");}
-    // }
+//     // try {
+//     //     throw new Error("dvdvjjjdh");
+//     //     res.send("User Data Sent");
+//     // }
+//     // catch (err) {
+//     //     if(err) {
+//     //         res.status(500).send("Some Error contact SUpport Team!!");}
+//     // }
 
-    throw new Error("dvdvjjjdh");
-    res.send("User Data Sent");
-})
+//     throw new Error("dvdvjjjdh");
+//     res.send("User Data Sent");
+// })
 
-app.use("/", (err, req, res, next) => {
-    if(err) {
-        res.status(500).send("Something went wrong!!");
+// app.use("/", (err, req, res, next) => {
+//     if(err) {
+//         res.status(500).send("Something went wrong!!");
+//     }
+// })
+
+
+
+// app.listen(3000, ()=> {
+//     console.log("Server is successfully listening on port 3000...");
+// });
+
+// Creating a new instance of the User model
+app.post("/signup", async (req, res) => {
+    // const user = new User({
+    //     firstName: "Virat",
+    //     lastName: "Kohli",
+    //     email: "virat@kohli.com",
+    //     password: "Virat@123"
+    // });
+    console.log(req.body);
+    const user = new User(req.body); // Assuming the user data is sent in the request body    
+    try {
+        await user.save();
+        res.send("User Added successfully!");
+    } catch (err) {
+        res.status(400).send("Error saving user:" + err.message);
     }
-})
-
-
-
-app.listen(3000, ()=> {
-    console.log("Server is successfully listening on port 3000...");
+    
 });
+
+connectDB()
+    .then(() => {
+        console.log('Database connection established successfully');
+        app.listen(3000, ()=> {
+            console.log("Server is successfully listening on port 3000...");
+        });
+    })
+    .catch((err) => {
+        console.error("Database cannot be connected!!", err);
+    })
